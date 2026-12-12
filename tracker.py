@@ -3,7 +3,7 @@
 
 Fetches playlist metadata and tracks via the YouTube Data API v3, diffs against
 previous snapshots, logs any removed/unavailable/edited tracks to CHANGELOG.md,
-and regenerates per-playlist Markdown files plus the root README.md dashboard.
+and regenerates per-playlist Markdown files.
 """
 
 from __future__ import annotations
@@ -23,7 +23,6 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 PLAYLISTS_DIR = Path("playlists")
 INDEX_FILE = PLAYLISTS_DIR / "index.json"
 CHANGELOG_FILE = Path("CHANGELOG.md")
-README_FILE = Path("README.md")
 
 UNAVAILABLE_TITLES = {"Deleted video", "Private video"}
 
@@ -271,8 +270,8 @@ def write_playlist_markdown(
     md_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def update_changelog(changes: list[dict[str, str]], checked_at: str) -> list[str]:
-    """Prepend new change events to CHANGELOG.md and return recent alert lines."""
+def update_changelog(changes: list[dict[str, str]], checked_at: str) -> None:
+    """Prepend new change events to CHANGELOG.md."""
     header = (
         "# Playlist Audit Changelog\n\n"
         "Automated diff log maintained by **@vowi** for **@Qeya**. "
@@ -299,63 +298,6 @@ def update_changelog(changes: list[dict[str, str]], checked_at: str) -> list[str
         new_section = "\n".join(rows) + "\n"
 
     CHANGELOG_FILE.write_text(header + new_section + existing_body, encoding="utf-8")
-
-    # Collect up to 10 recent bullet lines for README.md
-    full_body = new_section + existing_body
-    recent = [line for line in full_body.splitlines() if line.startswith("- **[")][:10]
-    return recent
-
-
-def write_readme(
-    summaries: list[dict[str, Any]], recent_alerts: list[str], checked_at: str
-) -> None:
-    """Regenerate the root README.md dashboard."""
-    total_tracks = sum(s["count"] for s in summaries)
-    total_flagged = sum(s["flagged"] for s in summaries)
-
-    lines = [
-        "# Relody Tracker",
-        "",
-        "Automated YouTube Music playlist integrity monitor operated by **[@vowi](https://github.com/vowi)** "
-        "(machine account) for **[@Qeya](https://github.com/Qeya)**.",
-        "",
-        "### Why This Exists",
-        "",
-        "YouTube Music can silently delist, region-lock, privatize, or swap tracks inside playlists without notifying the owner. "
-        "Every 12 hours, `@vowi` snapshots all tracked playlists via the official YouTube Data API v3, diffs every track against "
-        "the previous run, and commits permanent receipts here.",
-        "",
-        "### Playlist Summary",
-        "",
-        f"> **Last Audit:** `{checked_at}` | **Total Tracks:** `{total_tracks}` | **Flagged / Unavailable:** `{total_flagged}`",
-        "",
-        "| Playlist | Tracks | Flagged | Tracklist |",
-        "|---|---:|---:|---|",
-    ]
-
-    for s in summaries:
-        lines.append(
-            f"| {escape_md(s['title'])} | {s['count']} | {s['flagged']} | "
-            f"[View Tracks]({s['md_rel']}) |"
-        )
-
-    lines.extend(["", "### Recent Alerts", ""])
-    if recent_alerts:
-        lines.extend(recent_alerts)
-    else:
-        lines.append("_No removals, edits, or unavailable tracks detected yet._")
-
-    lines.extend(
-        [
-            "",
-            "---",
-            "",
-            "<sub>Maintained automatically by [@vowi](https://github.com/vowi) · Owned by [@Qeya](https://github.com/Qeya) · Full history in [CHANGELOG.md](CHANGELOG.md)</sub>",
-            "",
-        ]
-    )
-    README_FILE.write_text("\n".join(lines), encoding="utf-8")
-
 
 def main() -> int:
     api_key = os.environ.get("YT_API_KEY", "").strip()
@@ -442,8 +384,7 @@ def main() -> int:
         )
 
     INDEX_FILE.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    recent_alerts = update_changelog(all_changes, checked_at)
-    write_readme(summaries, recent_alerts, checked_at)
+    update_changelog(all_changes, checked_at)
 
     print(f"Audited {len(summaries)} playlists at {checked_at}. Changes detected: {len(all_changes)}")
     return 0
