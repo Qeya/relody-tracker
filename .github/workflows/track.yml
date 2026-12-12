@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "vowi"
           git config user.email "274187774+vowi@users.noreply.github.com"
-          git add README.md CHANGELOG.md playlists/
+          git add CHANGELOG.md playlists/
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
