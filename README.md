@@ -8,14 +8,4 @@ YouTube Music can silently delist, region-lock, privatize, or swap tracks inside
 
 ### Playlist Summary
 
-> **Total Tracks:** `399` | **Flagged / Unavailable:** `0`
-
-| Playlist | Tracks | Flagged | Tracklist |
-|---|---:|---:|---|
-| 7:08PM | 91 | 0 | [View Tracks](playlists/7-08pm.md) |
-| 7:41AM | 81 | 0 | [View Tracks](playlists/7-41am.md) |
-| 9:31AM | 76 | 0 | [View Tracks](playlists/9-31am.md) |
-| 2:23AM | 74 | 0 | [View Tracks](playlists/2-23am.md) |
-| 2:12AM | 77 | 0 | [View Tracks](playlists/2-12am.md) |
-
 <sub>Maintained automatically by [@vowi](https://github.com/vowi) · Owned by [@Qeya](https://github.com/Qeya) · Full history in [CHANGELOG.md](CHANGELOG.md)</sub>
