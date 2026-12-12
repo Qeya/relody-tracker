@@ -8,7 +8,7 @@ YouTube Music can silently delist, region-lock, privatize, or swap tracks inside
 
 ### Playlist Summary
 
-> **Last Audit:** `2026-12-11 05:51 UTC` | **Total Tracks:** `399` | **Flagged / Unavailable:** `0`
+> **Last Audit:** `2026-12-12 05:52 UTC` | **Total Tracks:** `399` | **Flagged / Unavailable:** `0`
 
 | Playlist | Tracks | Flagged | Tracklist |
 |---|---:|---:|---|
@@ -17,5 +17,19 @@ YouTube Music can silently delist, region-lock, privatize, or swap tracks inside
 | 9:31AM | 76 | 0 | [View Tracks](playlists/9-31am.md) |
 | 2:23AM | 74 | 0 | [View Tracks](playlists/2-23am.md) |
 | 2:12AM | 77 | 0 | [View Tracks](playlists/2-12am.md) |
+
+### Recent Alerts
+
+- **[EDITED]** **7:08PM** — `Ajab Si` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=bdS6OoH1W2A)) — Was `Ajab Si` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **7:08PM** — `Chammak Challo` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=Y943FiZ-Uqw)) — Was `Chammak Challo` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **7:08PM** — `Ishq Wala Love` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=mUisIKGTkVw)) — Was `Ishq Wala Love` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **7:08PM** — `Make Some Noise For The Desi Boyz` by KK - Topic ([link](https://music.youtube.com/watch?v=o0ZXANjujO8)) — Was `Make Some Noise For The Desi Boyz` by `K.K. - Topic`
+- **[EDITED]** **7:08PM** — `Nashe Si Chadh Gayi (From "Befikre")` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=ZI3R0Gn5sa8)) — Was `Nashe Si Chadh Gayi (From "Befikre")` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **7:08PM** — `One Two Three Four (Get On The Dance Floor)` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=uizj0hxdJYI)) — Was `One Two Three Four (Get On The Dance Floor)` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **7:08PM** — `The Disco Song` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=39MAewf3cNg)) — Was `The Disco Song` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **7:08PM** — `Ude Dil Befikre (From "Befikre")` by Vishal-Shekhar - Topic ([link](https://music.youtube.com/watch?v=Sxu8wHE97Rk)) — Was `Ude Dil Befikre (From "Befikre")` by `Vishal - Shekhar - Topic`
+- **[EDITED]** **9:31AM** — `Kawaikute gomen` by HoneyWorks meets Sphere - Topic ([link](https://music.youtube.com/watch?v=jOkC2FWd2Z8)) — Was `Kawaikute gomen` by `HoneyWorks - Topic`
+
+---
 
 <sub>Maintained automatically by [@vowi](https://github.com/vowi) · Owned by [@Qeya](https://github.com/Qeya) · Full history in [CHANGELOG.md](CHANGELOG.md)</sub>
